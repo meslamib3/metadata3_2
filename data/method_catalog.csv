@@ -1,0 +1,4 @@
+method_id,method_name,method_family,description,doi_or_url,status,trl_note,typical_time,training,applicable_systems
+CEA-Exp-fib-sem-cl,FIB-SEM on CL material,experimental_characterization,3D image of CL porosity with ~5 nm voxel size (example).,https://doi.org/10.1016/j.ijhydene.2024.07.097,Established,Available at CEA,about 1 week,trained operator needed,PEFC
+FZJ-IET-3-Mod-mea-water-transport-eis-model,1D MEA water transport EIS model,computational,Predict EIS considering transient water saturation variations.,https://doi.org/10.1149/1945-7111/ad5efd,Under development,code in Python (example),minutes,modeling proficiency,PEFC
+CEA-Exp-blade-coating-decal-transfer-ref-pefc-ccm,Blade coating + decal transfer for PEFC CCM,manufacturing_synthesis,Fabricate CCM for reference PEFC.,,Established,CEA protocol,8h for 10 CCM,manufacturing proficiency,PEFC

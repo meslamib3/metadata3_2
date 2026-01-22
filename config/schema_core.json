@@ -1,0 +1,639 @@
+{
+  "version": "1.0",
+  "base_iri": "https://w3id.org/h2kg/method-metadata#",
+  "categories": {
+    "1. Method identity": [
+      {
+        "key": "method_name",
+        "label": "Method name",
+        "type": "text",
+        "required": true,
+        "help": "Human-readable method name."
+      },
+      {
+        "key": "method_id",
+        "label": "Method ID",
+        "type": "text",
+        "required": true,
+        "help": "Pre-approved ID from catalog (auto-filled)."
+      },
+      {
+        "key": "method_family",
+        "label": "Method family",
+        "type": "select",
+        "required": true,
+        "options": [
+          "computational",
+          "experimental_characterization",
+          "manufacturing_synthesis"
+        ],
+        "help": "Computational / Experimental characterization / Manufacturing."
+      },
+      {
+        "key": "purpose",
+        "label": "Purpose / intended use",
+        "type": "textarea",
+        "required": true,
+        "help": "What question does this method answer? What does it produce?"
+      },
+      {
+        "key": "doi_or_url",
+        "label": "Reference DOI / URL",
+        "type": "text",
+        "required": false,
+        "help": "Paper DOI or protocol link."
+      },
+      {
+        "key": "status",
+        "label": "Maturity status",
+        "type": "select",
+        "required": false,
+        "options": [
+          "Established",
+          "Under development",
+          "In validation",
+          "Deprecated"
+        ],
+        "help": "Operational maturity."
+      }
+    ],
+    "2. Provenance and administrative": [
+      {
+        "key": "workflow_id",
+        "label": "Workflow ID",
+        "type": "text",
+        "required": true,
+        "help": "Auto-generated identifier for this workflow."
+      },
+      {
+        "key": "project",
+        "label": "Project / program",
+        "type": "text",
+        "required": false,
+        "help": "e.g., DECODE, internal project name."
+      },
+      {
+        "key": "organization",
+        "label": "Organization / lab",
+        "type": "text",
+        "required": true,
+        "help": "Where this was done."
+      },
+      {
+        "key": "operator_role",
+        "label": "Operator role",
+        "type": "select",
+        "required": false,
+        "options": [
+          "researcher",
+          "technician",
+          "engineer",
+          "student",
+          "automation",
+          "other"
+        ]
+      },
+      {
+        "key": "operator_name",
+        "label": "Operator name (optional)",
+        "type": "text",
+        "required": false,
+        "help": "If privacy matters, use a role or internal ID."
+      },
+      {
+        "key": "date_start",
+        "label": "Start date",
+        "type": "date",
+        "required": true
+      },
+      {
+        "key": "date_end",
+        "label": "End date",
+        "type": "date",
+        "required": false
+      },
+      {
+        "key": "protocol_version",
+        "label": "Protocol version",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "software_version",
+        "label": "Software version (if applicable)",
+        "type": "text",
+        "required": false
+      }
+    ],
+    "3. Object of study": [
+      {
+        "key": "sample_id",
+        "label": "Sample / specimen ID",
+        "type": "text",
+        "required": true,
+        "help": "Unique identifier of sample or model system."
+      },
+      {
+        "key": "sample_type",
+        "label": "Sample type",
+        "type": "select",
+        "required": true,
+        "options": [
+          "catalyst_layer",
+          "ccm",
+          "mea",
+          "gdl",
+          "membrane",
+          "electrode",
+          "ink",
+          "powder",
+          "other"
+        ]
+      },
+      {
+        "key": "system_context",
+        "label": "System context",
+        "type": "select",
+        "required": false,
+        "options": [
+          "PEFC",
+          "PEMWE",
+          "AEMWE",
+          "AEFC",
+          "general",
+          "other"
+        ]
+      },
+      {
+        "key": "composition_summary",
+        "label": "Composition summary",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "geometry_summary",
+        "label": "Geometry / dimensions summary",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "pretreatment_history",
+        "label": "Pre-treatment / history",
+        "type": "textarea",
+        "required": false,
+        "help": "Conditioning cycles, aging protocol, drying, embedding, etc."
+      }
+    ],
+    "4. Inputs and consumables": [
+      {
+        "key": "inputs_table",
+        "label": "Inputs list (materials/data)",
+        "type": "table",
+        "required": false,
+        "help": "List reagents, gases, electrolyte, or input models/files.",
+        "columns": [
+          {
+            "key": "name",
+            "label": "Name",
+            "type": "text"
+          },
+          {
+            "key": "role",
+            "label": "Role",
+            "type": "select",
+            "options": [
+              "reagent",
+              "electrolyte",
+              "gas",
+              "substrate",
+              "model_input",
+              "other"
+            ]
+          },
+          {
+            "key": "supplier",
+            "label": "Supplier",
+            "type": "text"
+          },
+          {
+            "key": "purity",
+            "label": "Purity",
+            "type": "text"
+          },
+          {
+            "key": "amount",
+            "label": "Amount",
+            "type": "number"
+          },
+          {
+            "key": "unit",
+            "label": "Unit",
+            "type": "select",
+            "options": [
+              "unitless",
+              "%",
+              "K",
+              "degC",
+              "bar",
+              "Pa",
+              "s",
+              "min",
+              "h",
+              "V",
+              "mV",
+              "A",
+              "mA",
+              "ohm",
+              "Hz",
+              "mA/cm2",
+              "A/cm2",
+              "rpm",
+              "mg/cm2",
+              "g",
+              "mg",
+              "mL",
+              "L",
+              "mol/L",
+              "M"
+            ]
+          }
+        ]
+      }
+    ],
+    "5. Instrument, setup, and configuration": [
+      {
+        "key": "instrument_model",
+        "label": "Instrument model / setup name",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "instrument_id",
+        "label": "Instrument ID / asset tag",
+        "type": "text",
+        "required": false
+      },
+      {
+        "key": "calibration_status",
+        "label": "Calibration status",
+        "type": "select",
+        "required": false,
+        "options": [
+          "calibrated",
+          "not_calibrated",
+          "unknown"
+        ]
+      },
+      {
+        "key": "setup_notes",
+        "label": "Setup configuration notes",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "reference_scale",
+        "label": "Reference scale (electrochem)",
+        "type": "select",
+        "required": false,
+        "options": [
+          "RHE",
+          "SHE",
+          "Ag/AgCl",
+          "Hg/HgO",
+          "none",
+          "other"
+        ]
+      },
+      {
+        "key": "ir_compensation",
+        "label": "iR compensation approach",
+        "type": "select",
+        "required": false,
+        "options": [
+          "none",
+          "manual",
+          "positive_feedback",
+          "current_interrupt",
+          "other"
+        ]
+      }
+    ],
+    "6. Workflow and protocol steps": [
+      {
+        "key": "protocol_steps",
+        "label": "Protocol steps (ordered)",
+        "type": "list",
+        "required": true,
+        "help": "Write the ordered steps (short). One per line."
+      },
+      {
+        "key": "step_parameters_table",
+        "label": "Step parameters (optional)",
+        "type": "table",
+        "required": false,
+        "columns": [
+          {
+            "key": "step",
+            "label": "Step #",
+            "type": "number"
+          },
+          {
+            "key": "parameter",
+            "label": "Parameter",
+            "type": "text"
+          },
+          {
+            "key": "value",
+            "label": "Value",
+            "type": "number"
+          },
+          {
+            "key": "unit",
+            "label": "Unit",
+            "type": "select",
+            "options": [
+              "unitless",
+              "%",
+              "K",
+              "degC",
+              "bar",
+              "Pa",
+              "s",
+              "min",
+              "h",
+              "V",
+              "mV",
+              "A",
+              "mA",
+              "ohm",
+              "Hz",
+              "mA/cm2",
+              "A/cm2",
+              "rpm",
+              "mg/cm2",
+              "g",
+              "mg",
+              "mL",
+              "L",
+              "mol/L",
+              "M"
+            ]
+          },
+          {
+            "key": "notes",
+            "label": "Notes",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "7. Operating conditions and control parameters": [
+      {
+        "key": "conditions_table",
+        "label": "Operating conditions",
+        "type": "table",
+        "required": false,
+        "help": "Record temperature, pressure, RH, scan rate, rotation rate, flows, etc.",
+        "columns": [
+          {
+            "key": "name",
+            "label": "Condition",
+            "type": "text"
+          },
+          {
+            "key": "value",
+            "label": "Value",
+            "type": "number"
+          },
+          {
+            "key": "unit",
+            "label": "Unit",
+            "type": "select",
+            "options": [
+              "unitless",
+              "%",
+              "K",
+              "degC",
+              "bar",
+              "Pa",
+              "s",
+              "min",
+              "h",
+              "V",
+              "mV",
+              "A",
+              "mA",
+              "ohm",
+              "Hz",
+              "mA/cm2",
+              "A/cm2",
+              "rpm",
+              "mg/cm2",
+              "g",
+              "mg",
+              "mL",
+              "L",
+              "mol/L",
+              "M"
+            ]
+          },
+          {
+            "key": "controlled",
+            "label": "Controlled?",
+            "type": "boolean"
+          },
+          {
+            "key": "notes",
+            "label": "Notes",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "8. Outputs and data products": [
+      {
+        "key": "outputs_table",
+        "label": "Outputs / data products",
+        "type": "table",
+        "required": true,
+        "help": "At minimum: record at least one output (raw data or derived).",
+        "columns": [
+          {
+            "key": "name",
+            "label": "Output name",
+            "type": "text"
+          },
+          {
+            "key": "type",
+            "label": "Type",
+            "type": "select",
+            "options": [
+              "raw_data",
+              "processed_data",
+              "figure",
+              "model_output",
+              "metric",
+              "other"
+            ]
+          },
+          {
+            "key": "format",
+            "label": "Format",
+            "type": "select",
+            "options": [
+              "CSV",
+              "TXT",
+              "HDF5",
+              "PNG",
+              "TIFF",
+              "PDF",
+              "JSON",
+              "CIF",
+              "VTK",
+              "other"
+            ]
+          },
+          {
+            "key": "location",
+            "label": "File path / URL",
+            "type": "text"
+          },
+          {
+            "key": "description",
+            "label": "Description",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "key": "derived_metrics_table",
+        "label": "Derived metrics",
+        "type": "table",
+        "required": false,
+        "columns": [
+          {
+            "key": "metric",
+            "label": "Metric",
+            "type": "text"
+          },
+          {
+            "key": "value",
+            "label": "Value",
+            "type": "number"
+          },
+          {
+            "key": "unit",
+            "label": "Unit",
+            "type": "select",
+            "options": [
+              "unitless",
+              "%",
+              "K",
+              "degC",
+              "bar",
+              "Pa",
+              "s",
+              "min",
+              "h",
+              "V",
+              "mV",
+              "A",
+              "mA",
+              "ohm",
+              "Hz",
+              "mA/cm2",
+              "A/cm2",
+              "rpm",
+              "mg/cm2",
+              "g",
+              "mg",
+              "mL",
+              "L",
+              "mol/L",
+              "M"
+            ]
+          },
+          {
+            "key": "method",
+            "label": "How computed",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "9. Quality, uncertainty, reproducibility": [
+      {
+        "key": "replicates",
+        "label": "Replicates / repeats",
+        "type": "number",
+        "required": false,
+        "help": "How many repeats?"
+      },
+      {
+        "key": "uncertainty_notes",
+        "label": "Uncertainty / error model",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "acceptance_criteria",
+        "label": "Acceptance criteria",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "known_failure_modes",
+        "label": "Known failure modes / troubleshooting",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "10. Safety and compliance (optional)": [
+      {
+        "key": "hazards",
+        "label": "Hazards",
+        "type": "multiselect",
+        "required": false,
+        "options": [
+          "flammable_gas",
+          "high_pressure",
+          "high_voltage",
+          "toxic_chemicals",
+          "corrosive",
+          "nanoparticles",
+          "laser",
+          "vacuum",
+          "cryogenic",
+          "other"
+        ]
+      },
+      {
+        "key": "ppe",
+        "label": "PPE",
+        "type": "multiselect",
+        "required": false,
+        "options": [
+          "gloves",
+          "goggles",
+          "lab_coat",
+          "face_shield",
+          "respirator",
+          "hearing_protection",
+          "other"
+        ]
+      },
+      {
+        "key": "waste_stream",
+        "label": "Waste stream / disposal",
+        "type": "textarea",
+        "required": false
+      },
+      {
+        "key": "compliance_tags",
+        "label": "Compliance tags",
+        "type": "text",
+        "required": false
+      }
+    ]
+  }
+}

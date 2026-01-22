@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "family": "experimental_characterization",
+  "fields": [
+    {
+      "key": "cell_type",
+      "label": "Cell / fixture type",
+      "type": "select",
+      "required": false,
+      "options": [
+        "RDE",
+        "RRDE",
+        "GDE",
+        "single_cell",
+        "segmented_cell",
+        "ex_situ_fixture",
+        "other"
+      ]
+    },
+    {
+      "key": "electrolyte",
+      "label": "Electrolyte (composition)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "reference_electrode",
+      "label": "Reference electrode",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "working_electrode",
+      "label": "Working electrode",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "counter_electrode",
+      "label": "Counter electrode",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "measurement_sequence",
+      "label": "Measurement sequence",
+      "type": "list",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "family": "manufacturing_synthesis",
+  "fields": [
+    {
+      "key": "process_type",
+      "label": "Process type",
+      "type": "select",
+      "required": false,
+      "options": [
+        "ink_preparation",
+        "coating",
+        "drying",
+        "hot_press",
+        "decal_transfer",
+        "assembly",
+        "other"
+      ]
+    },
+    {
+      "key": "batch_size",
+      "label": "Batch size",
+      "type": "number",
+      "required": false
+    },
+    {
+      "key": "batch_unit",
+      "label": "Batch unit",
+      "type": "select",
+      "required": false,
+      "options": [
+        "g",
+        "mL",
+        "count",
+        "cm2",
+        "other"
+      ]
+    },
+    {
+      "key": "environment_notes",
+      "label": "Environment notes",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "critical_process_window",
+      "label": "Critical process window",
+      "type": "textarea",
+      "required": false
+    }
+  ]
+}

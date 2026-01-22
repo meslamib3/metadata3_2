@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "family": "computational",
+  "fields": [
+    {
+      "key": "software_name",
+      "label": "Software name",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "solver_type",
+      "label": "Solver / method",
+      "type": "select",
+      "required": false,
+      "options": [
+        "DFT",
+        "CFD",
+        "FEM",
+        "MD",
+        "KMC",
+        "network_model",
+        "other"
+      ]
+    },
+    {
+      "key": "hardware",
+      "label": "Hardware / HPC",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "convergence",
+      "label": "Convergence criteria",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "numerical_parameters",
+      "label": "Numerical parameters",
+      "type": "textarea",
+      "required": false
+    },
+    {
+      "key": "input_files",
+      "label": "Input files (paths/URLs)",
+      "type": "list",
+      "required": false
+    }
+  ]
+}
